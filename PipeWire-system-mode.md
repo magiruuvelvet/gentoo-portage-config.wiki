@@ -27,6 +27,10 @@ $ ps -u pipewire
 
 Change the `default-server` option in `/etc/pulse/client.conf` to `/var/run/pipewire/native` and disable `autospawn`. If you previously used PulseAudio in system mode, you should already have `autospawn` disabled. A PulseAudio system mode systemd unit file can be found in the backups/systemd-units directory for reference.
 
+## ALSA compatibility
+
+Copy `/usr/share/alsa/alsa.conf.d/99-pipewire-default.conf` to `/etc/asound.conf` to make ALSA clients use PipeWire for audio.
+
 ## PipeWire socket permission
 
 Add all users which should be able to use audio to the `pipewire` group to give them read/write access to the `pipewire-0` socket.
