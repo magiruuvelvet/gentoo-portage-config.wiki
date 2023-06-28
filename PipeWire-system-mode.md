@@ -38,3 +38,14 @@ Add all users which should be able to use audio to the `pipewire` group to give 
 `usermod -a -G pipewire your_user`
 
 Test if you have access to PipeWire by running `pw-dump`, `wpctl status` and `pactl list` (for PulseAudio compatibility). If you did everything correctly, applications with PipeWire audio output should be able to play audio.
+
+## Advantages
+
+Advantages of running PipeWire (or previously PulseAudio) in system mode are:
+
+ - the audio stack is **completely decoupled** from the user session and works standalone,
+ - only trusted users can play back or record audio and change sinks, volumes, etc.,
+ - multiple users on the system can use the same audio hardware at the same time,
+ - random applications can't restart or kill the audio stack on your system.
+
+Only run PipeWire in system mode when you know what you are doing, since this mode is not officially supported.
