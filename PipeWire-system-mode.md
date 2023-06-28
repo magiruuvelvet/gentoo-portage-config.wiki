@@ -1,3 +1,5 @@
+## System Mode Instructions
+
 To use PipeWire in system mode, rather than user mode, it is required to use custom systemd units and change some default settings in WirePlumber.
 
 0. Give the `pipewire` user on your system a home directory!! **THIS IS REQUIRED TO STORE DATA!** `usermod -d /var/lib/pipewire pipewire`
@@ -12,6 +14,14 @@ To use PipeWire in system mode, rather than user mode, it is required to use cus
 These settings don't work in system mode, and WirePlumber will complain with cryptic error messages during startup.
 
 5. Enable and start the `pipewire.service`, `pipewire-pulse.service` and `wireplumber.service` systemd units (**as root**). Permissions are automatically dropped to the `pipewire` user and group. If everything worked correctly, you should see 3 processes running as `pipewire` user on your system.
+
+```plain
+$ ps -u pipewire
+    PID TTY          TIME CMD
+1313473 ?        00:01:21 pipewire-pulse
+1313492 ?        00:00:03 pipewire
+1313493 ?        00:04:48 wireplumber
+```
 
 ## PulseAudio compatibility
 
