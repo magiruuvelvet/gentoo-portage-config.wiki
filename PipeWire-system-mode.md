@@ -5,7 +5,7 @@ To use PipeWire in system mode, rather than user mode, it is required to use cus
 0. Give the `pipewire` user on your system a home directory!! **THIS IS REQUIRED TO STORE DATA!** `usermod -d /var/lib/pipewire pipewire`
 1. Install the relevant PipeWire and WirePlumber systemd units found in the [backups/systemd-units](https://github.com/magiruuvelvet/gentoo-portage-config/tree/master/backups/systemd-units) directory of this repository.
 2. Copy `pipewire.conf`, `pipewire-pulse.conf` and `client.conf` from `/usr/share/pipewire/` to `/etc/pipewire/` and adjust the options to your preferences.
-3. Disable the modules `libpipewire-module-x11-bell` and `libpipewire-module-portal`. They are not relevant for system mode and don't work anyway.
+3. Disable the modules `libpipewire-module-x11-bell` and `libpipewire-module-portal`. They are not relevant for system mode and don't work anyway. Also set `support.dbus` to false, as PipeWire doesn't support the global D-Bus system bus, it always tries to connect to the session bus by default.
 4. Make the following changes to these files:
     - `/etc/wireplumber/main.lua.d/50-default-access-config.lua` => `["enable-flatpak-portal"] = false`
     - `/etc/wireplumber/main.lua.d/50-alsa-config.lua` => `["alsa.reserve"] = false`
